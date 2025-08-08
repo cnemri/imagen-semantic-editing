@@ -1,9 +1,6 @@
 import streamlit as st
-import os
 from google import genai
 from google.genai import types
-from PIL import Image
-from io import BytesIO
 from dotenv import load_dotenv
 from pydantic import BaseModel
 from typing import List
@@ -78,19 +75,19 @@ except Exception as e:
 
 # --- Streamlit UI ---
 st.set_page_config(layout="wide")
-st.title("Imagen 3.0 Semantic Image Editing")
+st.header("Imagen 3.0 Semantic Image Editing")
 
 # Create the 2x2 grid
 col1, col2 = st.columns(2)
 
 with col1:
-    st.header("1. Upload Image")
+    st.subheader("1. Upload Image")
     uploaded_file = st.file_uploader("Choose an image...", type=["png", "jpg", "jpeg"])
     if uploaded_file:
         st.image(uploaded_file, caption='Uploaded Image.', use_container_width=True)
 
 with col2:
-    st.header("2. Detected Objects & Edits")
+    st.subheader("2. Detected Objects & Edits")
     if uploaded_file:
         image_bytes = uploaded_file.getvalue()
         mime_type = uploaded_file.type
@@ -152,7 +149,7 @@ with col2:
 col3, col4 = st.columns(2)
 
 with col3:
-    st.header("3. Final Prompt")
+    st.subheader("3. Final Prompt")
     if uploaded_file and st.button("Generate Final Prompt and Edit Image"):
         if not selected_classes:
             st.warning("Please select at least one object class to edit.")
@@ -198,7 +195,7 @@ with col3:
                         st.error(f"An error occurred during image editing: {e}")
 
 with col4:
-    st.header("4. Edited Image")
+    st.subheader("4. Edited Image")
     if 'result' in st.session_state and st.session_state.result:
         result = st.session_state.result
         if result.generated_images:

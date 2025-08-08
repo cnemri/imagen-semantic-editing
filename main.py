@@ -58,6 +58,7 @@ try:
         config=types.EditImageConfig(
             edit_mode=types.EditMode.EDIT_MODE_INPAINT_INSERTION,
             number_of_images=1,
+            person_generation="allow_all",
         )
     )
 
